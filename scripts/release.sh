@@ -57,6 +57,11 @@ if ! command -v git-cliff &> /dev/null; then
   cargo install git-cliff
 fi
 
+if ! cargo set-version --help &> /dev/null; then
+  echo -e "${YELLOW}cargo-edit not found, installing...${NC}"
+  cargo install cargo-edit
+fi
+
 echo ""
 echo "Updating version to $VERSION..."
 echo ""

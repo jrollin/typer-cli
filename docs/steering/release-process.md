@@ -7,6 +7,7 @@
 - All tests passing on main: `cargo test`
 - Version number decided (following semver)
 - `git-cliff` installed: `cargo install git-cliff` (script can auto-install)
+- `cargo-edit` installed for `cargo set-version`: `cargo install cargo-edit` (script can auto-install)
 
 ### Steps
 
