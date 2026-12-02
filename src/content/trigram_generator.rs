@@ -1,7 +1,7 @@
 /// Content generator for trigram training lessons
 use super::bigram::Language;
 use super::ngram_generator::{generate_drill_mode, generate_mixed_mode, generate_word_mode};
-use super::trigram::{english_trigrams, french_trigrams, Trigram};
+use super::trigram::{Trigram, english_trigrams, french_trigrams};
 
 pub struct TrigramGenerator {
     trigrams: Vec<Trigram>,
@@ -53,8 +53,8 @@ mod tests {
 
     #[test]
     fn test_drill_mode_generation() {
-        let gen = TrigramGenerator::new(Language::French);
-        let content = gen.generate(1, 30);
+        let generator = TrigramGenerator::new(Language::French);
+        let content = generator.generate(1, 30);
 
         assert!(!content.is_empty());
         assert!(content.chars().count() <= 30);
@@ -65,8 +65,8 @@ mod tests {
 
     #[test]
     fn test_word_mode_generation() {
-        let gen = TrigramGenerator::new(Language::French);
-        let content = gen.generate(2, 50);
+        let generator = TrigramGenerator::new(Language::French);
+        let content = generator.generate(2, 50);
 
         assert!(!content.is_empty());
         assert!(content.chars().count() <= 50);
@@ -82,8 +82,8 @@ mod tests {
 
     #[test]
     fn test_mixed_mode_generation() {
-        let gen = TrigramGenerator::new(Language::French);
-        let content = gen.generate(3, 60);
+        let generator = TrigramGenerator::new(Language::French);
+        let content = generator.generate(3, 60);
 
         assert!(!content.is_empty());
         assert!(content.chars().count() <= 60);
@@ -95,19 +95,19 @@ mod tests {
 
     #[test]
     fn test_english_trigrams() {
-        let gen = TrigramGenerator::new(Language::English);
-        let content = gen.generate(1, 30);
+        let generator = TrigramGenerator::new(Language::English);
+        let content = generator.generate(1, 30);
 
         assert!(content.contains("the the the") || content.contains("and and and"));
     }
 
     #[test]
     fn test_level_progression() {
-        let gen = TrigramGenerator::new(Language::French);
+        let generator = TrigramGenerator::new(Language::French);
 
-        let level1 = gen.generate(1, 50);
-        let level2 = gen.generate(2, 50);
-        let level3 = gen.generate(3, 50);
+        let level1 = generator.generate(1, 50);
+        let level2 = generator.generate(2, 50);
+        let level3 = generator.generate(3, 50);
 
         // All should generate content
         assert!(!level1.is_empty());
@@ -124,9 +124,9 @@ mod tests {
 
     #[test]
     fn test_random_newlines_in_generation() {
-        let gen = TrigramGenerator::new(Language::French);
+        let generator = TrigramGenerator::new(Language::French);
 
-        let content = gen.generate(2, 100);
+        let content = generator.generate(2, 100);
 
         // Content should contain both spaces and newlines (random mix)
         assert!(content.contains(' '));
@@ -138,12 +138,12 @@ mod tests {
 
     #[test]
     fn test_level_selection() {
-        let gen = TrigramGenerator::new(Language::English);
+        let generator = TrigramGenerator::new(Language::English);
 
-        let level1_trigrams = gen.select_trigrams_for_level(1);
-        let level2_trigrams = gen.select_trigrams_for_level(2);
-        let level3_trigrams = gen.select_trigrams_for_level(3);
-        let level4_trigrams = gen.select_trigrams_for_level(4);
+        let level1_trigrams = generator.select_trigrams_for_level(1);
+        let level2_trigrams = generator.select_trigrams_for_level(2);
+        let level3_trigrams = generator.select_trigrams_for_level(3);
+        let level4_trigrams = generator.select_trigrams_for_level(4);
 
         assert_eq!(level1_trigrams.len(), 5);
         assert_eq!(level2_trigrams.len(), 10);

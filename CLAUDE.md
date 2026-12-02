@@ -156,7 +156,7 @@ src/
 
 ## Stack Summary
 
-- **Language**: Rust 2021
+- **Language**: Rust 2024 (MSRV 1.100)
 - **TUI**: ratatui + crossterm
 - **Persistence**: serde + serde_json
 - **Randomization**: rand (for adaptive content variety)

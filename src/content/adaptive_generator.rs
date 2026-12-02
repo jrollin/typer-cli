@@ -1,6 +1,6 @@
 /// Adaptive lesson content generator
 /// Generates personalized practice content based on user weaknesses
-use rand::{thread_rng, Rng};
+use rand::RngExt;
 
 use crate::engine::adaptive::WeaknessDetector;
 use crate::engine::analytics::{AdaptiveAnalytics, MasteryLevel};
@@ -40,7 +40,7 @@ impl<'a> AdaptiveLessonGenerator<'a> {
     /// Generate content with mastery-based distribution using practice_weight()
     fn generate_weighted_content(&self, _focus_keys: &[char], length: usize) -> String {
         let mut result = String::new();
-        let mut rng = thread_rng();
+        let mut rng = rand::rng();
 
         // Classify keys by mastery level
         let beginner_keys = self.get_keys_by_mastery(MasteryLevel::Beginner);
@@ -59,7 +59,7 @@ impl<'a> AdaptiveLessonGenerator<'a> {
             }
 
             // Weighted random selection based on mastery levels
-            let r: f32 = rng.gen();
+            let r: f32 = rng.random();
 
             let keys = if r < beginner_threshold && !beginner_keys.is_empty() {
                 // 60%: Beginner keys
@@ -95,14 +95,14 @@ impl<'a> AdaptiveLessonGenerator<'a> {
 
     /// Generate varied patterns: repetitions, alternations, triplets
     fn generate_pattern(&self, keys: &[char]) -> String {
-        let mut rng = thread_rng();
-        let pattern_type: u8 = rng.gen_range(0..3);
+        let mut rng = rand::rng();
+        let pattern_type: u8 = rng.random_range(0..3);
 
         match pattern_type {
             0 => {
                 // Repetition: "ff" or "ff ff"
-                let key = keys[rng.gen_range(0..keys.len())];
-                if rng.gen_bool(0.5) {
+                let key = keys[rng.random_range(0..keys.len())];
+                if rng.random_bool(0.5) {
                     format!("{}{}", key, key)
                 } else {
                     format!("{}{} {}{}", key, key, key, key)
@@ -111,8 +111,8 @@ impl<'a> AdaptiveLessonGenerator<'a> {
             1 => {
                 // Alternation: "fj fj"
                 if keys.len() >= 2 {
-                    let k1 = keys[rng.gen_range(0..keys.len())];
-                    let k2 = keys[rng.gen_range(0..keys.len())];
+                    let k1 = keys[rng.random_range(0..keys.len())];
+                    let k2 = keys[rng.random_range(0..keys.len())];
                     format!("{}{} {}{}", k1, k2, k1, k2)
                 } else {
                     let key = keys[0];
@@ -122,13 +122,13 @@ impl<'a> AdaptiveLessonGenerator<'a> {
             _ => {
                 // Triplet or sequence: "fjd"
                 if keys.len() >= 3 {
-                    let k1 = keys[rng.gen_range(0..keys.len())];
-                    let k2 = keys[rng.gen_range(0..keys.len())];
-                    let k3 = keys[rng.gen_range(0..keys.len())];
+                    let k1 = keys[rng.random_range(0..keys.len())];
+                    let k2 = keys[rng.random_range(0..keys.len())];
+                    let k3 = keys[rng.random_range(0..keys.len())];
                     format!("{}{}{}", k1, k2, k3)
                 } else if keys.len() >= 2 {
-                    let k1 = keys[rng.gen_range(0..keys.len())];
-                    let k2 = keys[rng.gen_range(0..keys.len())];
+                    let k1 = keys[rng.random_range(0..keys.len())];
+                    let k2 = keys[rng.random_range(0..keys.len())];
                     format!("{}{}", k1, k2)
                 } else {
                     let key = keys[0];

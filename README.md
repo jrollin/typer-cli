@@ -59,7 +59,7 @@ shasum -a 256 -c typer-cli-linux-x86_64.sha256
 ### Build from Source
 
 Prerequisites:
-- Rust 1.70+ (install via [rustup](https://rustup.rs/))
+- Rust 1.100+ (install via [rustup](https://rustup.rs/))
 
 ```bash
 # Clone the repository

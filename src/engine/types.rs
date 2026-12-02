@@ -152,10 +152,10 @@ impl TypingSession {
 
     pub fn is_complete(&self) -> bool {
         // Complete when time expires OR content exhausted
-        if let Some(start) = self.start_time {
-            if start.elapsed() >= self.duration_limit {
-                return true;
-            }
+        if let Some(start) = self.start_time
+            && start.elapsed() >= self.duration_limit
+        {
+            return true;
         }
 
         // Fallback: content-based completion. chars.len() is the cached char count,

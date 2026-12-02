@@ -1,7 +1,7 @@
 use crate::content::lesson::FingerPairType;
 use crate::keyboard::azerty::{AzertyLayout, Finger, RowType};
-use rand::seq::SliceRandom;
-use rand::Rng;
+use rand::RngExt;
+use rand::seq::IndexedRandom;
 
 /// Extract keys assigned to a specific finger pair at a given difficulty level
 pub fn get_finger_pair_keys(
@@ -48,12 +48,10 @@ pub fn get_finger_pair_keys(
                 keys.push(key.base);
 
                 // Add shift variant if with_shift is true and it exists
-                if with_shift {
-                    if let Some(shifted) = key.shift_variant {
-                        // Avoid adding duplicates (some shift variants might equal base chars)
-                        if shifted != key.base && !keys.contains(&shifted) {
-                            keys.push(shifted);
-                        }
+                if with_shift && let Some(shifted) = key.shift_variant {
+                    // Avoid adding duplicates (some shift variants might equal base chars)
+                    if shifted != key.base && !keys.contains(&shifted) {
+                        keys.push(shifted);
                     }
                 }
             }
@@ -69,13 +67,13 @@ pub fn get_finger_pair_keys(
 /// Assemble drill content by cycling through `patterns` up to `length` chars,
 /// joining with random space/newline separators. Char-based so multibyte (accented)
 /// patterns fill the requested character budget, not a byte budget.
-fn assemble_drill(patterns: &[String], length: usize, rng: &mut impl Rng) -> String {
+fn assemble_drill(patterns: &[String], length: usize, rng: &mut impl RngExt) -> String {
     let mut result = String::new();
     let mut idx = 0;
 
     while result.chars().count() < length {
         if !result.is_empty() {
-            let separator = if rng.gen_bool(0.25) { '\n' } else { ' ' };
+            let separator = if rng.random_bool(0.25) { '\n' } else { ' ' };
             result.push(separator);
             if result.chars().count() >= length {
                 break;
@@ -108,7 +106,7 @@ pub fn generate_finger_drills(keys: &[char], length: usize, with_shift: bool) ->
 
 /// Generate drills with only base characters (3-phase pattern)
 fn generate_base_drills(keys: &[char], length: usize) -> String {
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rng();
     let mut patterns = Vec::new();
 
     // Phase 1: Single key repetitions (warm-up)
@@ -145,7 +143,7 @@ fn generate_base_drills(keys: &[char], length: usize) -> String {
 
 /// Generate drills with shift variants (50% lower, 40% upper, 10% symbols)
 fn generate_shift_drills(keys: &[char], length: usize) -> String {
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rng();
 
     // Separate keys into lowercase, uppercase, and symbols
     let lowercase: Vec<char> = keys.iter().filter(|c| c.is_lowercase()).copied().collect();

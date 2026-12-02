@@ -48,11 +48,11 @@ pub fn calculate_weekly_progress(sessions: &[SessionRecord]) -> Vec<(String, f64
 
     // Group sessions by week (YYYY-WW format)
     for session in sessions {
-        if let Some(date_part) = session.timestamp.split('T').next() {
-            if let Ok(date) = chrono::NaiveDate::parse_from_str(date_part, "%Y-%m-%d") {
-                let week_key = date.format("%Y-W%U").to_string();
-                weekly_sessions.entry(week_key).or_default().push(session);
-            }
+        if let Some(date_part) = session.timestamp.split('T').next()
+            && let Ok(date) = chrono::NaiveDate::parse_from_str(date_part, "%Y-%m-%d")
+        {
+            let week_key = date.format("%Y-W%U").to_string();
+            weekly_sessions.entry(week_key).or_default().push(session);
         }
     }
 
@@ -85,11 +85,11 @@ pub fn calculate_monthly_progress(sessions: &[SessionRecord]) -> Vec<(String, f6
 
     // Group sessions by month (YYYY-MM format)
     for session in sessions {
-        if let Some(date_part) = session.timestamp.split('T').next() {
-            if let Ok(date) = chrono::NaiveDate::parse_from_str(date_part, "%Y-%m-%d") {
-                let month_key = date.format("%Y-%m").to_string();
-                monthly_sessions.entry(month_key).or_default().push(session);
-            }
+        if let Some(date_part) = session.timestamp.split('T').next()
+            && let Ok(date) = chrono::NaiveDate::parse_from_str(date_part, "%Y-%m-%d")
+        {
+            let month_key = date.format("%Y-%m").to_string();
+            monthly_sessions.entry(month_key).or_default().push(session);
         }
     }
 

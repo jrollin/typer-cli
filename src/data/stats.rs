@@ -1,8 +1,8 @@
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, SystemTime};
 
-use crate::engine::analytics::{AdaptiveAnalytics, KeyStats, SessionAnalysis};
 use crate::engine::TypingSession;
+use crate::engine::analytics::{AdaptiveAnalytics, KeyStats, SessionAnalysis};
 
 /// Enregistrement d'une session sauvegardée
 #[derive(Debug, Clone, Serialize, Deserialize)]

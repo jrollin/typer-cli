@@ -80,7 +80,7 @@ impl CommonWordGenerator {
      - 70% from top 20% of words (high-frequency bias)
      - 30% from full word pool
    - Focus: Realistic typing practice
-   - Uses `rand::gen_range()` for randomization
+   - Uses `rand::random_range()` for randomization
 
 **Character Counting**:
 ```rust
@@ -294,7 +294,7 @@ docs/features/common-words/
 - Negligible impact (<1ms for 500 chars)
 
 **Randomization**:
-- Uses `rand::thread_rng()` (non-deterministic)
+- Uses `rand::rng()` (non-deterministic)
 - Frequency-weighted selection: O(1) per word
 - No sorting or complex algorithms
 

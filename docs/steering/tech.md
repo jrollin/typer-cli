@@ -23,7 +23,7 @@
 
 ## Core Dependencies
 
-### ratatui (0.29)
+### ratatui (0.30)
 **Purpose**: Terminal UI framework
 
 **Why ratatui:**
@@ -44,7 +44,7 @@
 - **termion**: Lower-level, more manual work required
 - **tui-rs**: Archived, ratatui is the successor
 
-### crossterm (0.28)
+### crossterm (0.29)
 **Purpose**: Cross-platform terminal manipulation
 
 **Why crossterm:**
@@ -334,7 +334,7 @@ cargo test --release           # Test optimized build
 - **IntelliJ IDEA** + Rust plugin
 
 ### Required Tools
-- **Rust**: 1.70+ (via rustup)
+- **Rust**: 1.100+ (via rustup)
 - **Cargo**: Included with Rust
 - **Git**: Version control
 

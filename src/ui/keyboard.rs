@@ -1,9 +1,9 @@
 use ratatui::{
+    Frame,
     layout::{Alignment, Rect},
     style::{Color, Modifier, Style},
     text::{Line, Span},
     widgets::{Block, BorderType, Borders, Paragraph},
-    Frame,
 };
 
 use crate::engine::analytics::AdaptiveAnalytics;
@@ -65,15 +65,14 @@ fn should_highlight_shift(
         return false;
     }
 
-    if let Some(c) = next_char {
-        if let Some(base_key) = layout.get_base_key(c) {
-            if let Some(key) = layout.find_key(base_key) {
-                match key.finger.hand() {
-                    Hand::Right => return is_left_shift, // Right hand → use left shift
-                    Hand::Left => return !is_left_shift, // Left hand → use right shift
-                    Hand::Either => return true,         // Spacebar → both shifts valid
-                }
-            }
+    if let Some(c) = next_char
+        && let Some(base_key) = layout.get_base_key(c)
+        && let Some(key) = layout.find_key(base_key)
+    {
+        match key.finger.hand() {
+            Hand::Right => return is_left_shift, // Right hand → use left shift
+            Hand::Left => return !is_left_shift, // Left hand → use right shift
+            Hand::Either => return true,         // Spacebar → both shifts valid
         }
     }
 

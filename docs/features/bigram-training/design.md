@@ -135,13 +135,13 @@ impl BigramGenerator {
 ```rust
 fn generate_drill_mode(&self, bigrams: Vec<&Bigram>, length: usize) -> String {
     let mut result = String::new();
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rng();
     let mut idx = 0;
 
     while result.len() < length {
         if !result.is_empty() {
             // Random separator: 25% newline, 75% space
-            let separator = if rng.gen_bool(0.25) { '\n' } else { ' ' };
+            let separator = if rng.random_bool(0.25) { '\n' } else { ' ' };
             result.push(separator);
         }
 
