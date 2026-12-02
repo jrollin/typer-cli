@@ -6,6 +6,75 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [0.12.0] - 2026-12-02
+
+### Bug Fixes
+
+- Prevent empty-menu panic and fix per-key timing
+- Count chars not bytes when generating lessons
+- Make stats/config persistence atomic and crash-resilient
+- Auto-install cargo-edit for cargo set-version
+
+### Documentation
+
+- Sync test count and dead-code annotations
+- Sync structure and test count after refactors
+
+### Miscellaneous Tasks
+
+- Bump checkout to v7 and action-gh-release to v3
+
+### Other Changes
+
+- Merge pull request #1 from jrollin/fix/code-review-findings
+
+fix: code-review findings (bugs, robustness, refactors)
+- Move to edition 2024 and bump all dependencies
+- Merge pull request #2 from jrollin/chore/bump-deps-edition-2024
+
+build(deps)!: edition 2024, Rust 1.100 and dependency bumps
+
+### Performance
+
+- Index typing content in O(1) via a parallel Vec<char>
+- Borrow lessons in render_menu instead of cloning per frame
+
+### Refactoring
+
+- Address code-review quality findings
+- Share bigram/trigram drill logic via DrillItem trait
+- Split render.rs into a by-concern module + test aggregation
+
+### Testing
+
+- Cover multibyte input, slow-key boundary, and custom parser edges
+
+## [0.11.0] - 2026-02-22
+
+### Documentation
+
+- Add layout selection design and implementation plan
+
+### Features
+
+- Derive Serialize/Deserialize for LayoutVariant
+- Add Config struct and load_config/save_config to Storage
+- Add Settings screen for in-app layout selection with persistence
+
+### Miscellaneous Tasks
+
+- Bump version to 0.11.0
+
+### Refactoring
+
+- Load layout from config file, remove --layout CLI arg
+- Remove orphaned clap::ValueEnum derive and clap dependency
+
+### Testing
+
+- Add Config default and JSON roundtrip tests, remove stale dead_code allow
+- Add load_config error handling test for invalid JSON
+
 ## [0.10.0] - 2026-02-21
 
 ### Documentation
@@ -16,6 +85,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Add history, details, and export sub-views
 - Add French AZERTY Mac layout support
+
+### Miscellaneous Tasks
+
+- Bump version to 0.10.0
 
 ### Refactoring
 
