@@ -6,19 +6,19 @@
 //! - `analytics_screen`: analytics history/details/export and settings
 
 use ratatui::{
+    Frame,
     layout::{Alignment, Constraint, Direction, Layout, Rect},
     style::{Color, Modifier, Style},
     text::{Line, Span},
     widgets::{Block, Borders, List, ListItem, Paragraph},
-    Frame,
 };
 
 use crate::content::Lesson;
 use crate::data::Stats;
-use crate::engine::analytics::{AdaptiveAnalytics, MasteryLevel};
 use crate::engine::TypingSession;
+use crate::engine::analytics::{AdaptiveAnalytics, MasteryLevel};
 use crate::keyboard::AzertyLayout;
-use crate::ui::keyboard::{render_keyboard, render_keyboard_compact, KeyboardConfig};
+use crate::ui::keyboard::{KeyboardConfig, render_keyboard, render_keyboard_compact};
 
 mod analytics_screen;
 mod menu;

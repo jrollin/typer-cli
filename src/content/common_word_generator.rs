@@ -1,7 +1,7 @@
 /// Content generator for common word training lessons
 use super::bigram::Language;
-use super::common_word::{english_words, french_words, Word};
-use rand::Rng;
+use super::common_word::{Word, english_words, french_words};
+use rand::RngExt;
 
 pub struct CommonWordGenerator {
     words: Vec<Word>,
@@ -67,7 +67,7 @@ impl CommonWordGenerator {
     /// Level 2-4: Natural word sequences with frequency weighting
     /// 70% from top 20%, 30% from full pool
     fn generate_sentence_mode(&self, words: &[&Word], length: usize) -> String {
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let mut result = String::new();
 
         while result.chars().count() < length {
@@ -76,12 +76,12 @@ impl CommonWordGenerator {
             }
 
             // Frequency-weighted selection: 70% from top 20%, 30% from full pool
-            let idx = if rng.gen::<f32>() < 0.7 {
+            let idx = if rng.random::<f32>() < 0.7 {
                 // Select from top 20% (high-frequency words)
-                rng.gen_range(0..(words.len() / 5).max(1))
+                rng.random_range(0..(words.len() / 5).max(1))
             } else {
                 // Select from full pool
-                rng.gen_range(0..words.len())
+                rng.random_range(0..words.len())
             };
 
             result.push_str(&words[idx].text);
@@ -98,8 +98,8 @@ mod tests {
 
     #[test]
     fn test_drill_mode_has_repetition() {
-        let gen = CommonWordGenerator::new(Language::French);
-        let content = gen.generate(1, 50);
+        let generator = CommonWordGenerator::new(Language::French);
+        let content = generator.generate(1, 50);
 
         assert!(!content.is_empty());
         assert!(content.chars().count() <= 50);
@@ -122,8 +122,8 @@ mod tests {
 
     #[test]
     fn test_sentence_mode_has_variety() {
-        let gen = CommonWordGenerator::new(Language::English);
-        let content = gen.generate(2, 100);
+        let generator = CommonWordGenerator::new(Language::English);
+        let content = generator.generate(2, 100);
 
         assert!(!content.is_empty());
         assert!(content.chars().count() <= 100);
@@ -136,12 +136,12 @@ mod tests {
 
     #[test]
     fn test_level_word_selection() {
-        let gen = CommonWordGenerator::new(Language::English);
+        let generator = CommonWordGenerator::new(Language::English);
 
-        let level1 = gen.select_words_for_level(1);
-        let level2 = gen.select_words_for_level(2);
-        let level3 = gen.select_words_for_level(3);
-        let level4 = gen.select_words_for_level(4);
+        let level1 = generator.select_words_for_level(1);
+        let level2 = generator.select_words_for_level(2);
+        let level3 = generator.select_words_for_level(3);
+        let level4 = generator.select_words_for_level(4);
 
         assert_eq!(level1.len(), 50);
         assert_eq!(level2.len(), 100);
@@ -151,11 +151,11 @@ mod tests {
 
     #[test]
     fn test_content_length_constraint() {
-        let gen = CommonWordGenerator::new(Language::French);
+        let generator = CommonWordGenerator::new(Language::French);
 
-        let content1 = gen.generate(1, 30);
-        let content2 = gen.generate(2, 50);
-        let content3 = gen.generate(3, 75);
+        let content1 = generator.generate(1, 30);
+        let content2 = generator.generate(2, 50);
+        let content3 = generator.generate(3, 75);
 
         assert!(content1.chars().count() <= 30);
         assert!(content2.chars().count() <= 50);
@@ -164,18 +164,18 @@ mod tests {
 
     #[test]
     fn test_empty_on_invalid_level() {
-        let gen = CommonWordGenerator::new(Language::English);
-        let content = gen.generate(0, 50);
+        let generator = CommonWordGenerator::new(Language::English);
+        let content = generator.generate(0, 50);
         assert_eq!(content, "");
 
-        let content = gen.generate(5, 50);
+        let content = generator.generate(5, 50);
         assert_eq!(content, "");
     }
 
     #[test]
     fn test_drill_mode_uses_top_words() {
-        let gen = CommonWordGenerator::new(Language::English);
-        let content = gen.generate(1, 50);
+        let generator = CommonWordGenerator::new(Language::English);
+        let content = generator.generate(1, 50);
 
         // Should contain "the" which is #1 most common English word
         assert!(content.contains("the"), "Should use most common words");
@@ -183,10 +183,10 @@ mod tests {
 
     #[test]
     fn test_sentence_mode_frequency_bias() {
-        let gen = CommonWordGenerator::new(Language::French);
+        let generator = CommonWordGenerator::new(Language::French);
 
         // Generate larger sample to test frequency bias (using char count)
-        let content = gen.generate(2, 500);
+        let content = generator.generate(2, 500);
         let words: Vec<&str> = content.split_whitespace().collect();
 
         // Count occurrences of "le" (most common French word)

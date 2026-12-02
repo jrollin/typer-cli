@@ -335,11 +335,11 @@ impl AdaptiveLessonGenerator {
         length: usize,
     ) -> String {
         let mut result = String::new();
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
 
         // 60% weak keys, 30% moderate, 10% strong
         while result.len() < length {
-            let r: f32 = rng.gen();
+            let r: f32 = rng.random();
 
             let keys = if r < 0.6 {
                 // Weak keys
@@ -367,20 +367,20 @@ impl AdaptiveLessonGenerator {
 
     fn generate_pattern(&self, keys: &[char]) -> String {
         // Create varied patterns: repetitions, alternations, triplets
-        let mut rng = rand::thread_rng();
-        let pattern_type: u8 = rng.gen_range(0..3);
+        let mut rng = rand::rng();
+        let pattern_type: u8 = rng.random_range(0..3);
 
         match pattern_type {
             0 => {
                 // Repetition: "ff ff"
-                let key = keys[rng.gen_range(0..keys.len())];
+                let key = keys[rng.random_range(0..keys.len())];
                 format!("{}{}", key, key)
             }
             1 => {
                 // Alternation: "fj fj"
                 if keys.len() >= 2 {
-                    let k1 = keys[rng.gen_range(0..keys.len())];
-                    let k2 = keys[rng.gen_range(0..keys.len())];
+                    let k1 = keys[rng.random_range(0..keys.len())];
+                    let k2 = keys[rng.random_range(0..keys.len())];
                     format!("{}{}", k1, k2)
                 } else {
                     let key = keys[0];
@@ -390,9 +390,9 @@ impl AdaptiveLessonGenerator {
             _ => {
                 // Triplet: "fjd"
                 if keys.len() >= 3 {
-                    let k1 = keys[rng.gen_range(0..keys.len())];
-                    let k2 = keys[rng.gen_range(0..keys.len())];
-                    let k3 = keys[rng.gen_range(0..keys.len())];
+                    let k1 = keys[rng.random_range(0..keys.len())];
+                    let k2 = keys[rng.random_range(0..keys.len())];
+                    let k3 = keys[rng.random_range(0..keys.len())];
                     format!("{}{}{}", k1, k2, k3)
                 } else {
                     let key = keys[0];

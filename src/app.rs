@@ -8,7 +8,7 @@ use crate::content::{
     LessonCategory, LessonCategoryType, ProgrammingLanguage,
 };
 use crate::data::{SessionRecord, Stats, Storage};
-use crate::engine::{calculate_results, SessionAnalyzer, TypingSession};
+use crate::engine::{SessionAnalyzer, TypingSession, calculate_results};
 use crate::keyboard::{AzertyLayout, LayoutVariant};
 use crate::ui;
 use crate::ui::keyboard::KeyboardConfig;
@@ -274,31 +274,32 @@ impl App {
             })?;
 
             // Handle events
-            if event::poll(Duration::from_millis(100))? {
-                if let Event::Key(key) = event::read()? {
-                    self.handle_key_event(key)?;
-                }
+            if event::poll(Duration::from_millis(100))?
+                && let Event::Key(key) = event::read()?
+            {
+                self.handle_key_event(key)?;
             }
 
             // Check if we need to generate more content during active session
-            if self.state == AppState::Running {
-                if let Some(session) = &self.session {
-                    if session.needs_more_content() && !session.is_complete() {
-                        self.generate_more_content();
-                    }
-                }
+            if self.state == AppState::Running
+                && let Some(session) = &self.session
+                && session.needs_more_content()
+                && !session.is_complete()
+            {
+                self.generate_more_content();
             }
 
             // Check session completion
-            if let Some(session) = &mut self.session {
-                if session.is_complete() && self.state == AppState::Running {
-                    // Set end_time if not already set (e.g., time expired)
-                    if session.end_time.is_none() {
-                        session.end_time = Some(std::time::Instant::now());
-                    }
-                    self.state = AppState::Completed;
-                    self.save_session()?;
+            if let Some(session) = &mut self.session
+                && session.is_complete()
+                && self.state == AppState::Running
+            {
+                // Set end_time if not already set (e.g., time expired)
+                if session.end_time.is_none() {
+                    session.end_time = Some(std::time::Instant::now());
                 }
+                self.state = AppState::Completed;
+                self.save_session()?;
             }
 
             // Quit

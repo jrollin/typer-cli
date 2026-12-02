@@ -1,6 +1,6 @@
 /// Content generator for code symbol practice lessons
 use super::code_symbols::{
-    python_snippets, rust_snippets, typescript_snippets, CodeSnippet, ProgrammingLanguage,
+    CodeSnippet, ProgrammingLanguage, python_snippets, rust_snippets, typescript_snippets,
 };
 
 pub struct CodeSymbolGenerator {
@@ -54,8 +54,8 @@ mod tests {
 
     #[test]
     fn test_typescript_generation() {
-        let gen = CodeSymbolGenerator::new(ProgrammingLanguage::TypeScript);
-        let content = gen.generate(1, 50);
+        let generator = CodeSymbolGenerator::new(ProgrammingLanguage::TypeScript);
+        let content = generator.generate(1, 50);
 
         assert!(!content.is_empty());
         assert!(content.chars().count() <= 50);
@@ -63,8 +63,8 @@ mod tests {
 
     #[test]
     fn test_rust_generation() {
-        let gen = CodeSymbolGenerator::new(ProgrammingLanguage::Rust);
-        let content = gen.generate(1, 50);
+        let generator = CodeSymbolGenerator::new(ProgrammingLanguage::Rust);
+        let content = generator.generate(1, 50);
 
         assert!(!content.is_empty());
         assert!(content.chars().count() <= 50);
@@ -72,8 +72,8 @@ mod tests {
 
     #[test]
     fn test_python_generation() {
-        let gen = CodeSymbolGenerator::new(ProgrammingLanguage::Python);
-        let content = gen.generate(1, 50);
+        let generator = CodeSymbolGenerator::new(ProgrammingLanguage::Python);
+        let content = generator.generate(1, 50);
 
         assert!(!content.is_empty());
         assert!(content.chars().count() <= 50);
@@ -81,10 +81,10 @@ mod tests {
 
     #[test]
     fn test_progressive_difficulty() {
-        let gen = CodeSymbolGenerator::new(ProgrammingLanguage::TypeScript);
+        let generator = CodeSymbolGenerator::new(ProgrammingLanguage::TypeScript);
 
-        let level1 = gen.generate(1, 100);
-        let level6 = gen.generate(6, 100);
+        let level1 = generator.generate(1, 100);
+        let level6 = generator.generate(6, 100);
 
         // Both should generate content
         assert!(!level1.is_empty());
@@ -96,10 +96,10 @@ mod tests {
 
     #[test]
     fn test_deterministic_generation() {
-        let gen = CodeSymbolGenerator::new(ProgrammingLanguage::Rust);
+        let generator = CodeSymbolGenerator::new(ProgrammingLanguage::Rust);
 
-        let content1 = gen.generate(3, 80);
-        let content2 = gen.generate(3, 80);
+        let content1 = generator.generate(3, 80);
+        let content2 = generator.generate(3, 80);
 
         // Same level and length should produce same content
         assert_eq!(content1, content2);
@@ -132,10 +132,10 @@ mod tests {
 
     #[test]
     fn test_all_levels_generate_content() {
-        let gen = CodeSymbolGenerator::new(ProgrammingLanguage::TypeScript);
+        let generator = CodeSymbolGenerator::new(ProgrammingLanguage::TypeScript);
 
         for level in 1..=6 {
-            let content = gen.generate(level, 60);
+            let content = generator.generate(level, 60);
             assert!(
                 !content.is_empty(),
                 "Level {} should generate content",

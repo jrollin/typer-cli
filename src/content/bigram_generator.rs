@@ -1,5 +1,5 @@
 /// Content generator for bigram training lessons
-use super::bigram::{code_bigrams, english_bigrams, french_bigrams, Bigram, BigramType, Language};
+use super::bigram::{Bigram, BigramType, Language, code_bigrams, english_bigrams, french_bigrams};
 use super::ngram_generator::{generate_drill_mode, generate_mixed_mode, generate_word_mode};
 
 pub struct BigramGenerator {
@@ -56,8 +56,8 @@ mod tests {
 
     #[test]
     fn test_drill_mode_generation() {
-        let gen = BigramGenerator::new(BigramType::Natural, Some(Language::French));
-        let content = gen.generate(1, 30);
+        let generator = BigramGenerator::new(BigramType::Natural, Some(Language::French));
+        let content = generator.generate(1, 30);
 
         assert!(!content.is_empty());
         assert!(content.chars().count() <= 30);
@@ -68,8 +68,8 @@ mod tests {
 
     #[test]
     fn test_word_mode_generation() {
-        let gen = BigramGenerator::new(BigramType::Natural, Some(Language::French));
-        let content = gen.generate(2, 50);
+        let generator = BigramGenerator::new(BigramType::Natural, Some(Language::French));
+        let content = generator.generate(2, 50);
 
         assert!(!content.is_empty());
         assert!(content.chars().count() <= 50); // Use char count instead of byte length
@@ -85,8 +85,8 @@ mod tests {
 
     #[test]
     fn test_mixed_mode_generation() {
-        let gen = BigramGenerator::new(BigramType::Natural, Some(Language::French));
-        let content = gen.generate(3, 60);
+        let generator = BigramGenerator::new(BigramType::Natural, Some(Language::French));
+        let content = generator.generate(3, 60);
 
         assert!(!content.is_empty());
         assert!(content.chars().count() <= 60); // Use char count instead of byte length
@@ -98,27 +98,27 @@ mod tests {
 
     #[test]
     fn test_english_bigrams() {
-        let gen = BigramGenerator::new(BigramType::Natural, Some(Language::English));
-        let content = gen.generate(1, 30);
+        let generator = BigramGenerator::new(BigramType::Natural, Some(Language::English));
+        let content = generator.generate(1, 30);
 
         assert!(content.contains("th th th") || content.contains("he he he"));
     }
 
     #[test]
     fn test_code_bigrams() {
-        let gen = BigramGenerator::new(BigramType::Code, None);
-        let content = gen.generate(1, 40);
+        let generator = BigramGenerator::new(BigramType::Code, None);
+        let content = generator.generate(1, 40);
 
         assert!(content.contains("->") || content.contains("::") || content.contains("=>"));
     }
 
     #[test]
     fn test_level_progression() {
-        let gen = BigramGenerator::new(BigramType::Natural, Some(Language::French));
+        let generator = BigramGenerator::new(BigramType::Natural, Some(Language::French));
 
-        let level1 = gen.generate(1, 50);
-        let level2 = gen.generate(2, 50);
-        let level3 = gen.generate(3, 50);
+        let level1 = generator.generate(1, 50);
+        let level2 = generator.generate(2, 50);
+        let level3 = generator.generate(3, 50);
 
         // All should generate content
         assert!(!level1.is_empty());
@@ -138,9 +138,9 @@ mod tests {
         // Regression: French bigrams include multibyte chars (é, è, à...). A byte-based
         // generation loop stops short of the requested CHAR length. Generated content must
         // get close to the target measured in chars (within one trailing word).
-        let gen = BigramGenerator::new(BigramType::Natural, Some(Language::French));
+        let generator = BigramGenerator::new(BigramType::Natural, Some(Language::French));
         let length = 80;
-        let content = gen.generate(2, length);
+        let content = generator.generate(2, length);
 
         let char_count = content.chars().count();
         assert!(char_count <= length);
@@ -152,9 +152,9 @@ mod tests {
 
     #[test]
     fn test_random_newlines_in_generation() {
-        let gen = BigramGenerator::new(BigramType::Natural, Some(Language::French));
+        let generator = BigramGenerator::new(BigramType::Natural, Some(Language::French));
 
-        let content = gen.generate(2, 100);
+        let content = generator.generate(2, 100);
 
         // Content should contain both spaces and newlines (random mix)
         assert!(content.contains(' '));

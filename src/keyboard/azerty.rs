@@ -653,12 +653,12 @@ mod tests {
         assert_eq!(layout.get_base_key('q'), Some('q'));
         assert_eq!(layout.get_base_key('&'), Some('&')); // Base character
         assert_eq!(layout.get_base_key('é'), Some('é')); // Base character
-                                                         // Shift variants (numbers require shift on French AZERTY)
+        // Shift variants (numbers require shift on French AZERTY)
         assert_eq!(layout.get_base_key('A'), Some('a'));
         assert_eq!(layout.get_base_key('Q'), Some('q'));
         assert_eq!(layout.get_base_key('1'), Some('&')); // 1 is shift of &
         assert_eq!(layout.get_base_key('2'), Some('é')); // 2 is shift of é
-                                                         // Special characters
+        // Special characters
         assert_eq!(layout.get_base_key('<'), Some('<'));
         assert_eq!(layout.get_base_key('>'), Some('<'));
         assert_eq!(layout.get_base_key('%'), Some('ù'));

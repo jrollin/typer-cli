@@ -106,12 +106,10 @@ pub fn get_keys_for_row_level(
                 keys.push(key.base);
 
                 // Add shift variant if requested
-                if with_shift {
-                    if let Some(shifted) = key.shift_variant {
-                        // Avoid adding duplicates
-                        if shifted != key.base && !keys.contains(&shifted) {
-                            keys.push(shifted);
-                        }
+                if with_shift && let Some(shifted) = key.shift_variant {
+                    // Avoid adding duplicates
+                    if shifted != key.base && !keys.contains(&shifted) {
+                        keys.push(shifted);
                     }
                 }
             }

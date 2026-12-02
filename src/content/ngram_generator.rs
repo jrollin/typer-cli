@@ -6,7 +6,7 @@
 
 use super::bigram::Bigram;
 use super::trigram::Trigram;
-use rand::Rng;
+use rand::RngExt;
 
 /// A practice n-gram exposing its raw pattern and example words.
 pub trait DrillItem {
@@ -33,15 +33,15 @@ impl DrillItem for Trigram {
 }
 
 /// Random space/newline separator (25% newline) appended between practice chunks.
-fn push_separator(result: &mut String, rng: &mut impl Rng) {
-    let separator = if rng.gen_bool(0.25) { '\n' } else { ' ' };
+fn push_separator(result: &mut String, rng: &mut impl RngExt) {
+    let separator = if rng.random_bool(0.25) { '\n' } else { ' ' };
     result.push(separator);
 }
 
 /// Level 1: pure pattern repetition, e.g. "qu qu qu ou ou ou".
 pub fn generate_drill_mode<T: DrillItem>(items: &[&T], length: usize) -> String {
     let mut result = String::new();
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rng();
     let mut idx = 0;
 
     while result.chars().count() < length {
@@ -60,7 +60,7 @@ pub fn generate_drill_mode<T: DrillItem>(items: &[&T], length: usize) -> String 
 /// Level 2: patterns in word context, cycling through each item's examples.
 pub fn generate_word_mode<T: DrillItem>(items: &[&T], length: usize) -> String {
     let mut result = String::new();
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rng();
     let mut idx = 0;
 
     while result.chars().count() < length {
@@ -80,7 +80,7 @@ pub fn generate_word_mode<T: DrillItem>(items: &[&T], length: usize) -> String {
 /// Level 3-4: realistic sentences mixing the target patterns' example words.
 pub fn generate_mixed_mode<T: DrillItem>(items: &[&T], length: usize) -> String {
     let mut result = String::new();
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rng();
     let mut word_count = 0;
 
     while result.chars().count() < length {
